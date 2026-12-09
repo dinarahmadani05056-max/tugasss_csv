@@ -1,0 +1,73 @@
+import csv
+import statistics
+
+
+class AnalisisNilaiMahasiswa:
+
+    def __init__(self):
+        self.data = [
+            ["Nama", "Nilai"],
+            ["DINA", 85],
+            ["NISSIA", 75],
+            ["NESYA", 90],
+            ["NAYLA", 65],
+            ["DINDA", 80]
+        ]
+
+        self.nilai = []
+
+    # Membuat dataset CSV
+    def buat_csv(self):
+        with open("nilai.csv", "w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerows(self.data)
+
+        print("File CSV berhasil dibuat!")
+
+    # Membaca dataset CSV
+    def baca_csv(self):
+        self.nilai = []
+
+        with open("nilai.csv", "r") as file:
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                self.nilai.append(float(row["Nilai"]))
+
+        print("Data CSV berhasil dibaca!")
+
+    # Analisis statistik
+    def analisis_statistik(self):
+        print("\n=== ANALISIS STATISTIK ===")
+
+        print("Jumlah Data :", len(self.nilai))
+        print("Mean        :", statistics.mean(self.nilai))
+        print("Median      :", statistics.median(self.nilai))
+        print("Minimum     :", min(self.nilai))
+        print("Maximum     :", max(self.nilai))
+        print("Variance    :", statistics.variance(self.nilai))
+        print("Std Dev     :", statistics.stdev(self.nilai))
+
+    # Visualisasi sederhana
+    def visualisasi(self):
+        print("\n=== GRAFIK NILAI MAHASISWA ===")
+
+        for i, n in enumerate(self.nilai):
+            print("MHS", i + 1, "|" + "#" * int(n / 5), n)
+
+    # Menjalankan seluruh program
+    def jalankan(self):
+        self.buat_csv()
+        self.baca_csv()
+        self.analisis_statistik()
+        self.visualisasi()
+
+
+# Objek dari class
+program = AnalisisNilaiMahasiswa()
+
+# Menjalankan program
+program.jalankan()
+    
+
+
